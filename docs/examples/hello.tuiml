@@ -1,0 +1,27 @@
+<!tuiml 0.1>
+<title>Hello, TUIML</title>
+<style>
+  h1    { color: yellow; }
+  .note { border: rounded; padding: 0 1; color: bright-black; }
+</style>
+
+<h1>Hello, TUIML</h1>
+<p>This is a <b>flow</b> document. Text wraps to the width of the terminal
+and the page scrolls when it is too long.
+<p>The paragraph above has no end tag. The parser closes it here.
+
+<ul>
+  <li>Links: <a href="layout.tuiml">a layout example</a>
+  <li>Forms: <a href="form.tuiml">a form example</a>
+  <li>Tables and dialogs: <a href="files.tuiml">a file list example</a>
+  <li>Fragments: <a href="#end">jump to the end</a>
+</ul>
+
+<div class="note" title="Note">Malformed markup like this stray end tag</span> is ignored.</div>
+
+<pre>
+  Preformatted   text
+  keeps   its   spacing.
+</pre>
+
+<p id="end">The end.</p>

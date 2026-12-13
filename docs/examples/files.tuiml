@@ -1,0 +1,42 @@
+<!tuiml 0.1>
+<title>File list example</title>
+<style>
+  #toolbar        { background: blue; color: bright-white; }
+  #toolbar button { color: bright-white; }
+  #files          { border: single; }
+  #preview        { border: single; }
+  #files:focus, #preview:focus { border-color: bright-white; }
+</style>
+
+<flex direction="column">
+  <div id="toolbar" size="1">
+    <button type="button" accesskey="n" onclick="open(#new); focus(#new-name)">New</button>
+    <button type="button" accesskey="d" onclick="open(#delete)">Delete</button>
+    <button type="button" accesskey="q" onclick="quit()">Quit</button>
+    <a href="hello.tuiml" accesskey="F1">Help</a>
+  </div>
+
+  <flex direction="row">
+    <table id="files" title="Files" selectable="row" lines autofocus>
+      <tr><th width="*">Name<th width="8">Size<th>Modified
+      <tr href="hello.tuiml"><td>hello.tuiml<td>1 KB<td>Today
+      <tr href="layout.tuiml"><td>layout.tuiml<td>1 KB<td>Today
+      <tr href="form.tuiml" selected><td>form.tuiml<td>1 KB<td>Yesterday
+    </table>
+    <iframe id="preview" size="40" title="Preview" src="hello.tuiml"></iframe>
+  </flex>
+</flex>
+
+<dialog id="new" title="New file" width="40">
+  <form>
+    <label>Name: <input id="new-name" name="name"></label>
+    <p><button type="button" onclick="close(); focus(#files)">Cancel</button>
+       <button>Create</button>
+  </form>
+</dialog>
+
+<dialog id="delete" title="Delete file?" width="36">
+  <p>This cannot be undone.
+  <p><button type="button" onclick="close()" autofocus>Cancel</button>
+     <button type="button" onclick="close(); focus(#files)">Delete</button>
+</dialog>

@@ -1,0 +1,21 @@
+<!tuiml 0.1>
+<title>Layout example</title>
+<style>
+  #header, #footer { background: blue; color: bright-white; }
+  #menu            { border: single; }
+  #content         { border: single; padding: 0 1; }
+</style>
+
+<grid rows="1 * 1" columns="24 *">
+  <div id="header" colspan="2">  TUIML layout example</div>
+  <div id="menu" title="Menu">
+    <a href="hello.tuiml">Home</a><br>
+    <a href="form.tuiml">Form</a>
+  </div>
+  <flex id="content" direction="column">
+    <div size="3">A box with a fixed height of 3 rows.</div>
+    <div size="2*">This box gets two shares of the remaining space.</div>
+    <div>This box gets one share.</div>
+  </flex>
+  <div id="footer" colspan="2">  Tab: next link  Enter: open</div>
+</grid>

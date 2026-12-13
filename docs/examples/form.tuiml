@@ -1,0 +1,33 @@
+<!tuiml 0.1>
+<title>Form example</title>
+<style>
+  form grid label { padding: 0 1 0 0; }
+</style>
+
+<h1>Sign up</h1>
+
+<form action="signup.tuiml" method="get">
+  <grid columns="auto *">
+    <label for="user">Name:</label>         <input id="user" name="user" placeholder="Your name" required>
+    <label for="password">Password:</label> <input id="password" type="password" name="password">
+    <label for="age">Age:</label>           <input id="age" type="number" name="age" size="4">
+  </grid>
+
+  <p>Plan:
+    <label><input type="radio" name="plan" value="free" checked> Free</label>
+    <label><input type="radio" name="plan" value="pro"> Pro</label>
+
+  <p><label>Country:
+    <select name="country">
+      <option value="sk">Slovakia
+      <option value="cz" selected>Czechia
+      <option>Other
+    </select>
+  </label>
+
+  <p><label><input type="checkbox" name="newsletter"> Send me the newsletter</label>
+
+  <textarea name="bio" rows="3" placeholder="About you"></textarea>
+
+  <p><button>Sign up</button> <button type="reset">Clear</button>
+</form>
